@@ -86,6 +86,19 @@ cd mullsocks
 .\mullsocks.exe      # opens the interface
 ```
 
+<details>
+<summary><b>Verify a downloaded <code>mullsocks.exe</code></b></summary>
+
+Every release is built by [GitHub Actions](.github/workflows/release.yml) from the tagged commit and ships with `mullsocks.exe.sha256`. Put both files in one folder and compare:
+
+```powershell
+(Get-FileHash .\mullsocks.exe -Algorithm SHA256).Hash.ToLower()
+Get-Content .\mullsocks.exe.sha256
+```
+
+The two hashes must be identical. The exe is not code-signed, so Windows SmartScreen may warn the first time you run it (*More info → Run anyway*). If you prefer, build it yourself from source with the steps above.
+</details>
+
 Or install it with Go:
 
 ```powershell
@@ -226,6 +239,8 @@ go test -ldflags=-checklinkname=0 ./...
 The tests cover:
 
 - the generated sing-box configuration, which is validated by sing-box itself, has one exit per app and no direct route;
+- **fail-closed behaviour on the real engine**: against a fake SOCKS5 exit and a fake website, traffic goes only through the exit, and with the exit down or the VPN adapter missing, nothing reaches the site directly;
+- the orphaned Windows proxy after a crash, in a throwaway registry key: detection, and exact restore of your settings;
 - the launch methods;
 - connection classification;
 - the Mullvad CLI parsers;
