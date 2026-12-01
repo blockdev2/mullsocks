@@ -14,6 +14,7 @@
   <img alt="Go" src="https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go&logoColor=white">
   <img alt="Needs Mullvad VPN" src="https://img.shields.io/badge/needs-Mullvad%20VPN-294D73">
   <img alt="No admin rights" src="https://img.shields.io/badge/admin%20rights-not%20needed-2ea44f">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 <p align="center">
@@ -237,6 +238,10 @@ The globe is drawn from [Natural Earth](https://www.naturalearthdata.com/) 1:50m
 - [sing-box](https://github.com/SagerNet/sing-box): the proxy engine
 - [Bubble Tea](https://github.com/charmbracelet/bubbletea), [Lip Gloss](https://github.com/charmbracelet/lipgloss) and [bubblezone](https://github.com/lrstanley/bubblezone): the terminal interface
 - [Natural Earth](https://www.naturalearthdata.com/): the map data
+
+## License
+
+[MIT](LICENSE) © blockdev2
 
 ---
 
