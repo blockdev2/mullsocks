@@ -6,8 +6,8 @@ import (
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/local/mullsocks/internal/app"
-	"github.com/local/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/app"
+	"github.com/blockdev2/mullsocks/internal/config"
 )
 
 // ---- add-program form ----

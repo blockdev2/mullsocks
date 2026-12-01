@@ -5,7 +5,7 @@ package procnet
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/local/mullsocks/internal/winutil"
+	"github.com/blockdev2/mullsocks/internal/winutil"
 	"net/netip"
 	"os/exec"
 	"path/filepath"

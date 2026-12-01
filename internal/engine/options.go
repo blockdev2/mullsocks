@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"net/netip"
 
-	"github.com/local/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/config"
 )
 
 // Exit is a resolved SOCKS5 server (hostnames are resolved before start so

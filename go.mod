@@ -1,6 +1,6 @@
-module github.com/local/mullsocks
+module github.com/blockdev2/mullsocks
 
-go 1.27.4
+go 1.26.0
 
 require (
 	github.com/charmbracelet/bubbles v1.0.1

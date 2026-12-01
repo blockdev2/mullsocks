@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/local/mullsocks/internal/mullvad"
+	"github.com/blockdev2/mullsocks/internal/mullvad"
 )
 
 func relay(socks, country, city string) mullvad.Relay {

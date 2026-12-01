@@ -7,10 +7,10 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
+	"github.com/blockdev2/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/globe"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
-	"github.com/local/mullsocks/internal/config"
-	"github.com/local/mullsocks/internal/globe"
 )
 
 // Beacon palette: from a white-hot core to the dark green of the beam's tail.

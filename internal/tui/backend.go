@@ -5,8 +5,8 @@ package tui
 import (
 	"strings"
 
-	"github.com/local/mullsocks/internal/app"
-	"github.com/local/mullsocks/internal/detect"
+	"github.com/blockdev2/mullsocks/internal/app"
+	"github.com/blockdev2/mullsocks/internal/detect"
 )
 
 // Backend is every operation the TUI can trigger. Text results are the

@@ -8,13 +8,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/local/mullsocks/internal/config"
-	"github.com/local/mullsocks/internal/launcher"
-	"github.com/local/mullsocks/internal/mullvad"
-	"github.com/local/mullsocks/internal/probe"
-	"github.com/local/mullsocks/internal/procnet"
-	"github.com/local/mullsocks/internal/ui"
-	"github.com/local/mullsocks/internal/winutil"
+	"github.com/blockdev2/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/launcher"
+	"github.com/blockdev2/mullsocks/internal/mullvad"
+	"github.com/blockdev2/mullsocks/internal/probe"
+	"github.com/blockdev2/mullsocks/internal/procnet"
+	"github.com/blockdev2/mullsocks/internal/ui"
+	"github.com/blockdev2/mullsocks/internal/winutil"
 )
 
 type AddFlags struct {

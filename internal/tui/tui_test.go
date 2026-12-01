@@ -2,7 +2,7 @@ package tui
 
 import (
 	"errors"
-	"github.com/local/mullsocks/internal/detect"
+	"github.com/blockdev2/mullsocks/internal/detect"
 	"strings"
 	"testing"
 	"time"
@@ -10,8 +10,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/local/mullsocks/internal/app"
-	"github.com/local/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/app"
+	"github.com/blockdev2/mullsocks/internal/config"
 )
 
 type fake struct {

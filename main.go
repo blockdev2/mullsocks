@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/local/mullsocks/internal/app"
-	"github.com/local/mullsocks/internal/tui"
-	"github.com/local/mullsocks/internal/ui"
+	"github.com/blockdev2/mullsocks/internal/app"
+	"github.com/blockdev2/mullsocks/internal/tui"
+	"github.com/blockdev2/mullsocks/internal/ui"
 	"golang.org/x/term"
 )
 

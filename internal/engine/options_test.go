@@ -5,7 +5,7 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/local/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/config"
 )
 
 func cfg() (config.Config, map[string]Exit) {

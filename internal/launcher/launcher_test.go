@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/local/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/config"
 )
 
 func TestResolveWildcardPicksNewest(t *testing.T) {

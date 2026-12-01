@@ -8,7 +8,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/local/mullsocks/internal/detect"
+	"github.com/blockdev2/mullsocks/internal/detect"
 )
 
 // ---- add program, step 1: choose the program ----

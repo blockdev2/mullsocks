@@ -6,9 +6,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/local/mullsocks/internal/config"
-	"github.com/local/mullsocks/internal/mullvad"
-	"github.com/local/mullsocks/internal/ui"
+	"github.com/blockdev2/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/mullvad"
+	"github.com/blockdev2/mullsocks/internal/ui"
 )
 
 // Overview is everything a dashboard needs, read without side effects.

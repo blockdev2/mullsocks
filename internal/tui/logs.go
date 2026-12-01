@@ -3,7 +3,7 @@ package tui
 import (
 	"strings"
 
-	"github.com/local/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/config"
 )
 
 // Each program has its own activity. The Windows row also shows general

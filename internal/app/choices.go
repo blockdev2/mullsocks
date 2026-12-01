@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/local/mullsocks/internal/config"
-	"github.com/local/mullsocks/internal/mullvad"
-	"github.com/local/mullsocks/internal/ui"
+	"github.com/blockdev2/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/mullvad"
+	"github.com/blockdev2/mullsocks/internal/ui"
 )
 
 // Choice is one selectable exit: a country, a city or a single server.

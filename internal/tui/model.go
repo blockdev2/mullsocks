@@ -2,15 +2,15 @@ package tui
 
 import (
 	"fmt"
-	"github.com/local/mullsocks/internal/detect"
+	"github.com/blockdev2/mullsocks/internal/detect"
 	"strings"
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
 	zone "github.com/lrstanley/bubblezone"
 
-	"github.com/local/mullsocks/internal/app"
-	"github.com/local/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/app"
+	"github.com/blockdev2/mullsocks/internal/config"
 )
 
 type mode int

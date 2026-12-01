@@ -14,7 +14,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/local/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/config"
 )
 
 // Resolve expands a single '*' in path to the newest matching entry

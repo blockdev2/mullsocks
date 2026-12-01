@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/local/mullsocks/internal/winutil"
+	"github.com/blockdev2/mullsocks/internal/winutil"
 )
 
 // Program is one detected executable.

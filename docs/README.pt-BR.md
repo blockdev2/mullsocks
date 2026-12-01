@@ -18,7 +18,7 @@ A primeira versão usava uma TUN para capturar todo o tráfego. Os testes reais 
 
 ## Instalação
 
-Requer Windows 10/11, Mullvad VPN conectada e Go 1.24+ (só para compilar).
+Requer Windows 10/11, Mullvad VPN conectada e Go 1.26+ (só para compilar; o build precisa de `-ldflags=-checklinkname=0`, exigido pelo sing-box).
 
 ```powershell
 .\build.ps1      # vet + testes + build → mullsocks.exe

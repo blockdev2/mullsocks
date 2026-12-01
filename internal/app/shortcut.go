@@ -6,8 +6,8 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"github.com/local/mullsocks/internal/ui"
-	"github.com/local/mullsocks/internal/winutil"
+	"github.com/blockdev2/mullsocks/internal/ui"
+	"github.com/blockdev2/mullsocks/internal/winutil"
 )
 
 // Shortcut creates "mullsocks" shortcuts on the desktop and in the Start

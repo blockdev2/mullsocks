@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/local/mullsocks/internal/winutil"
+	"github.com/blockdev2/mullsocks/internal/winutil"
 )
 
 type Status struct {

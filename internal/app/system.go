@@ -3,9 +3,9 @@ package app
 import (
 	"fmt"
 
-	"github.com/local/mullsocks/internal/config"
-	"github.com/local/mullsocks/internal/sysproxy"
-	"github.com/local/mullsocks/internal/ui"
+	"github.com/blockdev2/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/sysproxy"
+	"github.com/blockdev2/mullsocks/internal/ui"
 )
 
 // sysBackupPath holds the user's own Windows proxy settings while ours are

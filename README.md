@@ -11,7 +11,7 @@
 
 <p align="center">
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white">
-  <img alt="Go" src="https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go&logoColor=white">
+  <img alt="Go" src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white">
   <img alt="Needs Mullvad VPN" src="https://img.shields.io/badge/needs-Mullvad%20VPN-294D73">
   <img alt="No admin rights" src="https://img.shields.io/badge/admin%20rights-not%20needed-2ea44f">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
@@ -76,7 +76,7 @@ Everything works with the keyboard or the mouse. Each button shows its shortcut,
 
 ## Quick start
 
-**You need** Windows 10 or 11, the [Mullvad VPN app](https://mullvad.net/download) connected, and [Go](https://go.dev/dl/) 1.27 or newer to build.
+**You need** Windows 10 or 11, the [Mullvad VPN app](https://mullvad.net/download) connected, and [Go](https://go.dev/dl/) 1.26 or newer to build, or a ready-made `.exe` from [Releases](https://github.com/blockdev2/mullsocks/releases).
 
 ```powershell
 git clone https://github.com/blockdev2/mullsocks
@@ -84,6 +84,15 @@ cd mullsocks
 .\build.ps1          # vet, test and build mullsocks.exe
 .\mullsocks.exe      # opens the interface
 ```
+
+Or install it with Go:
+
+```powershell
+go install -ldflags=-checklinkname=0 github.com/blockdev2/mullsocks@latest
+```
+
+> [!NOTE]
+> `-ldflags=-checklinkname=0` is required. sing-box reaches into Go runtime internals with `//go:linkname`, which the Go linker blocks by default since Go 1.23; sing-box's own releases are built with this flag. A future Go or sing-box version may change this. `build.ps1` and the CI already pass the flag.
 
 Then, in the interface:
 

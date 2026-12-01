@@ -7,8 +7,8 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/local/mullsocks/internal/app"
-	"github.com/local/mullsocks/internal/config"
+	"github.com/blockdev2/mullsocks/internal/app"
+	"github.com/blockdev2/mullsocks/internal/config"
 )
 
 // Layout constants (cells).
