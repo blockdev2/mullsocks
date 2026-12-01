@@ -28,6 +28,8 @@ type Backend interface {
 	Detect() ([]detect.Program, error)
 	// CloseAll ends every running copy of a program.
 	CloseAll(name string) ([]string, error)
+	// Restore gives Windows its own proxy settings back.
+	Restore() ([]string, error)
 	Browse() (string, error)
 }
 
@@ -61,6 +63,8 @@ func (Real) Browse() (string, error)           { return detect.Browse() }
 func (Real) CloseAll(n string) ([]string, error) {
 	return app.Capture(func() error { return app.CloseAll(n) })
 }
+
+func (Real) Restore() ([]string, error) { return app.Capture(app.Restore) }
 
 // clean strips the CLI's "[ ok ]" style markers; the TUI draws its own.
 func clean(l string) string {

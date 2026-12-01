@@ -561,9 +561,13 @@ func (m Model) viewPicker() string {
 }
 
 func (m Model) viewConfirm() string {
-	yes, no := btnStyle.Render("Yes"), btnFocus.Render("No")
+	yl, nl := "Yes", "No"
+	if m.confirm.YesText != "" {
+		yl, nl = m.confirm.YesText, m.confirm.NoText
+	}
+	yes, no := btnStyle.Render(yl), btnFocus.Render(nl)
 	if !m.confirm.OnNo {
-		yes, no = btnFocus.Render("Yes"), btnStyle.Render("No")
+		yes, no = btnFocus.Render(yl), btnStyle.Render(nl)
 	}
 	w := min(70, m.w-4)
 	text := lipgloss.NewStyle().Width(w - 4).Background(black).Foreground(white).Render(m.confirm.Text)

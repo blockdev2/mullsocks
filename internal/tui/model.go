@@ -41,6 +41,9 @@ type confirmState struct {
 	Text string
 	Yes  tea.Cmd
 	OnNo bool // which option is highlighted
+	// Optional second action and button names; without them No just closes.
+	No              tea.Cmd
+	YesText, NoText string
 }
 
 // Model is the whole UI state. The list has three kinds of rows: row 0 is
@@ -308,6 +311,23 @@ func (m *Model) offerReopen(name string) {
 	m.mode = modeConfirm
 }
 
+// offerOrphanFix runs when the interface opens while Windows still points
+// at a stopped engine (it crashed, or the PC restarted). Apps that follow
+// the Windows proxy have no internet until one of the two fixes runs; it is
+// never done silently, since restoring would let them out without a proxy.
+func (m *Model) offerOrphanFix() {
+	be := m.be
+	m.confirm = confirmState{
+		Text: "Windows still points at mullsocks, but the engine is stopped, so programs that follow the Windows proxy have no internet.\n\n" +
+			"Start the engine to use the Windows exit again, or restore your own Windows proxy settings. Esc leaves it blocked.",
+		Yes:     run("Start engine", false, be.Start),
+		No:      run("Restore Windows proxy", false, be.Restore),
+		YesText: "Start engine",
+		NoText:  "Restore Windows settings",
+	}
+	m.mode = modeConfirm
+}
+
 func (m *Model) askRemove() tea.Cmd {
 	a, _ := m.current()
 	be := m.be
@@ -379,7 +399,11 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		if msg.Err != "" && msg.Err != m.ov.Err {
 			m.addLog("fail", "configuration: %s", msg.Err)
 		}
+		first := !m.loaded
 		m.ov, m.loaded = app.Overview(msg), true
+		if first && m.ov.System.Dangling && m.mode == modeMain {
+			m.offerOrphanFix()
+		}
 		if m.sel >= m.rows() {
 			m.selectRow(m.rows() - 1)
 		}
@@ -632,12 +656,20 @@ func (m Model) updateConfirm(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case "y":
 		m.mode = modeMain
 		return m, m.start("Working", m.confirm.Yes)
-	case "n", "esc", "q":
+	case "n":
+		m.mode = modeMain
+		if m.confirm.No != nil {
+			return m, m.start("Working", m.confirm.No)
+		}
+	case "esc", "q":
 		m.mode = modeMain
 	case "enter", " ":
 		m.mode = modeMain
 		if !m.confirm.OnNo {
 			return m, m.start("Working", m.confirm.Yes)
+		}
+		if m.confirm.No != nil {
+			return m, m.start("Working", m.confirm.No)
 		}
 	}
 	return m, nil

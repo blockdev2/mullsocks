@@ -197,7 +197,7 @@ When it is on, programs that follow Windows' proxy setting leave through the Win
 - **Mullvad is never modified.** There are no `mullvad connect`, `disconnect` or setting changes, and the firewall and kill switch are not touched.
 - **No admin rights, no drivers, no routes, no DNS changes.**
 - **The only system setting changed is the Windows proxy, and only while it is on.** Your values are saved first to `%LOCALAPPDATA%\mullsocks\sysproxy-backup.json` and restored exactly on `system off` or `stop`. A value that did not exist is removed again.
-- **If something crashes while the Windows proxy is on,** apps that follow it lose internet instead of leaking. The interface flags this in red. One command fixes it:
+- **If something crashes while the Windows proxy is on,** apps that follow it lose internet instead of leaking. Nothing is undone behind your back: the next time you open mullsocks, it asks whether to **start the engine** or **restore your Windows settings** (Esc leaves it blocked). `mullsocks start` also fixes it. From a script, or if the interface will not open:
 
   ```powershell
   mullsocks restore

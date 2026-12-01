@@ -21,6 +21,7 @@ type fake struct {
 	started  int
 	sysCalls int
 	closed   []string
+	restored int
 }
 
 func (f *fake) Overview() app.Overview { return f.ov }
@@ -52,6 +53,7 @@ func (f *fake) Detect() ([]detect.Program, error) {
 	return []detect.Program{{Name: "Brave", Path: `C:\b\brave.exe`}, {Name: "Telegram", Path: `C:\t\Telegram.exe`}}, nil
 }
 func (f *fake) CloseAll(n string) ([]string, error) { f.closed = append(f.closed, n); return nil, nil }
+func (f *fake) Restore() ([]string, error)          { f.restored++; return nil, nil }
 func (f *fake) Browse() (string, error)             { return `C:\x\picked.exe`, nil }
 
 func exits() []app.Choice {
@@ -467,5 +469,34 @@ func TestActivityIsPerProgram(t *testing.T) {
 	m = press(m, "down") // discord
 	if v := m.viewLog(20, 100); !strings.Contains(v, "discord started") || strings.Contains(v, "boom") {
 		t.Fatalf("discord log:\n%s", v)
+	}
+}
+
+func TestOrphanedWindowsProxyAsksOnOpen(t *testing.T) {
+	f := &fake{ov: app.Overview{Mullvad: "connected", Listen: "127.0.0.1",
+		System: app.SystemState{Enabled: true, Active: true, Dangling: true, Exit: "se"}}}
+	m := New(f)
+	m = step(m, tea.WindowSizeMsg{Width: 110, Height: 32})
+	m = step(m, overviewMsg(f.ov))
+	if m.mode != modeConfirm || m.confirm.No == nil {
+		t.Fatal("an orphaned Windows proxy must be offered a fix on open")
+	}
+	if v := m.View(); !strings.Contains(v, "Start engine") || !strings.Contains(v, "Restore Windows settings") {
+		t.Fatal("both fixes are named on the buttons")
+	}
+	m = press(m, "n")
+	if f.restored != 1 {
+		t.Fatal("the second button restores the Windows settings")
+	}
+	m = step(m, overviewMsg(f.ov)) // later refreshes do not ask again
+	if m.mode == modeConfirm {
+		t.Fatal("asked only once")
+	}
+	e := New(f)
+	e = step(e, tea.WindowSizeMsg{Width: 110, Height: 32})
+	e = step(e, overviewMsg(f.ov))
+	e = press(e, "esc")
+	if f.restored != 1 || f.started != 0 {
+		t.Fatal("Esc changes nothing (stays fail-closed)")
 	}
 }
