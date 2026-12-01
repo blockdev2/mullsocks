@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Format
+        shell: bash
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: Vet
+        run: go vet ./...
+      # -checklinkname=0: sing-box needs it (see README)
+      - name: Test
+        run: go test -ldflags=-checklinkname=0 ./...
+      - name: Build
+        run: go build -ldflags=-checklinkname=0 -o mullsocks.exe .

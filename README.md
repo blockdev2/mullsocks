@@ -14,6 +14,7 @@
   <img alt="Go" src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white">
   <img alt="Needs Mullvad VPN" src="https://img.shields.io/badge/needs-Mullvad%20VPN-294D73">
   <img alt="No admin rights" src="https://img.shields.io/badge/admin%20rights-not%20needed-2ea44f">
+  <a href="https://github.com/blockdev2/mullsocks/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/blockdev2/mullsocks/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
