@@ -19,6 +19,14 @@ import (
 // keyPath is a var only so tests can use a throwaway key.
 var keyPath = `Software\Microsoft\Windows\CurrentVersion\Internet Settings`
 
+// UseKeyForTest points this package at another HKCU key, so tests in other
+// packages never touch the real Internet Settings. It returns the undo.
+func UseKeyForTest(path string) (undo func()) {
+	old := keyPath
+	keyPath = path
+	return func() { keyPath = old }
+}
+
 // Settings are the values we touch. Missing values are recorded as absent so
 // restore deletes them instead of writing empty ones.
 type Settings struct {
